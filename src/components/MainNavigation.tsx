@@ -6,7 +6,7 @@ const MainNavigation = () => {
   
   const navItems = [
     { path: "/", label: "Home", icon: Home },
-    { path: "/tour", label: "Company Tour", icon: Building2 },
+    { path: "/tour", label: "General Tours", icon: Building2 },
     { path: "/buyers", label: "For Buyers", icon: Users },
     { path: "/investors", label: "For Investors", icon: TrendingUp },
     { path: "/agents", label: "For Agents", icon: Award },

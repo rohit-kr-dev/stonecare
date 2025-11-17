@@ -1,70 +1,49 @@
 import MainNavigation from "@/components/MainNavigation";
 import Footer from "@/components/Footer";
-import FinancialMetricsCard from "@/components/FinancialMetricsCard";
-import { calculateFinancialMetrics, formatCurrency } from "@/utils/financial";
 import { TrendingUp, Shield, Award, BarChart3 } from "lucide-react";
 import { useState } from "react";
+import { toast } from "sonner";
 
 const Investors = () => {
-  const [investmentAmount, setInvestmentAmount] = useState(10000000); // 1 Cr default
-  const [developerMargin, setDeveloperMargin] = useState(3); // 3% default
-  const [agentCharges, setAgentCharges] = useState(2); // 2% default
-  const [otherExpenses, setOtherExpenses] = useState(0.4); // 0.4% default
-  const [companyProfits, setCompanyProfits] = useState(0.6); // 0.6% default
-  
-  const metrics = calculateFinancialMetrics(investmentAmount, {
-    developerMargin,
-    agentCharges,
-    otherExpenses,
-    companyProfits
+  const [isFormSubmitted, setIsFormSubmitted] = useState(false);
+  const [investmentData, setInvestmentData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    investmentAmount: "",
+    investmentPurpose: ""
   });
 
-  // Handle direct input change for investment amount
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = parseFloat(e.target.value);
-    if (!isNaN(value)) {
-      // Ensure value is within bounds
-      if (value >= 1000000 && value <= 100000000) {
-        setInvestmentAmount(value);
-      } else if (value < 1000000) {
-        setInvestmentAmount(1000000);
-      } else if (value > 100000000) {
-        setInvestmentAmount(100000000);
-      }
-    }
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+    const { id, value } = e.target;
+    setInvestmentData(prev => ({
+      ...prev,
+      [id]: value
+    }));
   };
 
-  // Handle slider change for investment amount
-  const handleSliderChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setInvestmentAmount(Number(e.target.value));
-  };
-
-  // Handle percentage input changes
-  const handleDeveloperMarginChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = parseFloat(e.target.value);
-    if (!isNaN(value) && value >= 0) {
-      setDeveloperMargin(value);
-    }
-  };
-
-  const handleAgentChargesChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = parseFloat(e.target.value);
-    if (!isNaN(value) && value >= 0) {
-      setAgentCharges(value);
-    }
-  };
-
-  const handleOtherExpensesChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = parseFloat(e.target.value);
-    if (!isNaN(value) && value >= 0) {
-      setOtherExpenses(value);
-    }
-  };
-
-  const handleCompanyProfitsChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = parseFloat(e.target.value);
-    if (!isNaN(value) && value >= 0) {
-      setCompanyProfits(value);
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    try {
+      // In a real application, you would send this data to your backend
+      console.log("Investment interest data:", investmentData);
+      
+      // Show success message
+      toast.success("Thank you for your interest! Our team will contact you shortly.");
+      setIsFormSubmitted(true);
+      
+      // Reset form
+      setInvestmentData({
+        name: "",
+        email: "",
+        phone: "",
+        investmentAmount: "",
+        investmentPurpose: ""
+      });
+    } catch (error) {
+      console.error("Error submitting form:", error);
+      toast.error("Failed to submit form. Please try again.");
     }
   };
 
@@ -105,157 +84,167 @@ const Investors = () => {
       <div className="relative h-[40vh] flex items-center justify-center bg-gradient-to-br from-accent to-primary">
         <div className="text-center text-white px-4">
           <TrendingUp size={64} className="mx-auto mb-4" />
-          <h1 className="text-5xl font-bold mb-4">Investor Portal</h1>
-          <p className="text-xl max-w-2xl mx-auto">
+          <h1 className="text-4xl md:text-5xl font-bold mb-4">Investor Portal</h1>
+          <p className="text-lg md:text-xl max-w-2xl mx-auto">
             Smart investments, transparent returns, sustainable growth
           </p>
         </div>
       </div>
 
-      <section className="py-12 px-4 md:px-8 max-w-7xl mx-auto">
-        <div className="mb-12">
-          <h2 className="text-3xl font-bold text-primary mb-6 text-center">Investment Calculator</h2>
-          <div className="bg-card rounded-xl shadow-lg p-8 mb-8">
-            <label className="block text-lg font-semibold text-primary mb-4">
-              Investment Amount: {formatCurrency(investmentAmount)}
-            </label>
-            
-            {/* Direct Input Field for Investment Amount */}
-            <div className="mb-4">
-              <label htmlFor="investmentInput" className="block text-sm font-medium text-muted-foreground mb-2">
-                Enter Investment Amount (₹)
-              </label>
-              <input
-                type="number"
-                id="investmentInput"
-                value={investmentAmount}
-                onChange={handleInputChange}
-                min="1000000"
-                max="100000000"
-                step="1000000"
-                className="w-full px-4 py-2 border border-input rounded-lg focus:ring-2 focus:ring-accent focus:border-accent"
-                placeholder="Enter amount between ₹10 Lakhs and ₹10 Crores"
-              />
+      <section className="py-8 md:py-12 px-4 md:px-8 max-w-7xl mx-auto">
+        {/* Investment Interest Form at the top */}
+        <div className="mb-10 md:mb-12">
+          <h2 className="text-2xl md:text-3xl font-bold text-primary mb-4 md:mb-6 text-center">Express Investment Interest</h2>
+          <p className="text-muted-foreground text-center mb-6 md:mb-8 max-w-2xl mx-auto">
+            Tell us about your investment interests and our team will get back to you with personalized opportunities.
+          </p>
+          
+          {!isFormSubmitted ? (
+            <div className="bg-card rounded-xl shadow-lg p-4 md:p-8 max-w-3xl mx-auto">
+              <form onSubmit={handleSubmit} className="space-y-4 md:space-y-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+                  <div>
+                    <label htmlFor="name" className="block text-sm font-medium text-muted-foreground mb-2">
+                      Full Name *
+                    </label>
+                    <input
+                      type="text"
+                      id="name"
+                      value={investmentData.name}
+                      onChange={handleInputChange}
+                      required
+                      className="w-full px-3 py-2 md:px-4 md:py-3 border border-input rounded-lg focus:ring-2 focus:ring-accent focus:border-accent text-base"
+                      placeholder="Enter your full name"
+                    />
+                  </div>
+                  
+                  <div>
+                    <label htmlFor="email" className="block text-sm font-medium text-muted-foreground mb-2">
+                      Email Address *
+                    </label>
+                    <input
+                      type="email"
+                      id="email"
+                      value={investmentData.email}
+                      onChange={handleInputChange}
+                      required
+                      className="w-full px-3 py-2 md:px-4 md:py-3 border border-input rounded-lg focus:ring-2 focus:ring-accent focus:border-accent text-base"
+                      placeholder="Enter your email"
+                    />
+                  </div>
+                  
+                  <div>
+                    <label htmlFor="phone" className="block text-sm font-medium text-muted-foreground mb-2">
+                      Phone Number *
+                    </label>
+                    <input
+                      type="tel"
+                      id="phone"
+                      value={investmentData.phone}
+                      onChange={handleInputChange}
+                      required
+                      className="w-full px-3 py-2 md:px-4 md:py-3 border border-input rounded-lg focus:ring-2 focus:ring-accent focus:border-accent text-base"
+                      placeholder="Enter your phone number"
+                    />
+                  </div>
+                  
+                  <div>
+                    <label htmlFor="investmentAmount" className="block text-sm font-medium text-muted-foreground mb-2">
+                      Approx. Investment Amount *
+                    </label>
+                    <select
+                      id="investmentAmount"
+                      value={investmentData.investmentAmount}
+                      onChange={handleInputChange}
+                      required
+                      className="w-full px-3 py-2 md:px-4 md:py-3 border border-input rounded-lg focus:ring-2 focus:ring-accent focus:border-accent bg-card text-base"
+                    >
+                      <option value="">Select Investment Range</option>
+                      <option value="10lakh">₹10 Lakhs - ₹50 Lakhs</option>
+                      <option value="50lakh">₹50 Lakhs - ₹1 Crore</option>
+                      <option value="1cr">₹1 Crore - ₹5 Crores</option>
+                      <option value="5cr">Above ₹5 Crores</option>
+                    </select>
+                  </div>
+                </div>
+                
+                <div>
+                  <label htmlFor="investmentPurpose" className="block text-sm font-medium text-muted-foreground mb-2">
+                    Investment Purpose *
+                  </label>
+                  <textarea
+                    id="investmentPurpose"
+                    value={investmentData.investmentPurpose}
+                    onChange={handleInputChange}
+                    required
+                    rows={3}
+                    className="w-full px-3 py-2 md:px-4 md:py-3 border border-input rounded-lg focus:ring-2 focus:ring-accent focus:border-accent text-base"
+                    placeholder="Briefly describe your investment goals and preferences"
+                  ></textarea>
+                </div>
+                
+                <div className="text-center pt-2">
+                  <button
+                    type="submit"
+                    className="w-full md:w-auto px-6 py-3 md:px-8 md:py-3 bg-gradient-to-r from-accent to-[#e67e22] text-accent-foreground font-bold rounded-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 text-base"
+                  >
+                    Submit Investment Interest
+                  </button>
+                </div>
+              </form>
             </div>
-            
-            {/* Slider for Investment Amount */}
-            <input
-              type="range"
-              min="1000000"
-              max="100000000"
-              step="1000000"
-              value={investmentAmount}
-              onChange={handleSliderChange}
-              className="w-full h-3 bg-muted rounded-lg appearance-none cursor-pointer accent-accent"
-            />
-            <div className="flex justify-between text-sm text-muted-foreground mt-2">
-              <span>₹10 Lakhs</span>
-              <span>₹10 Crores</span>
+          ) : (
+            <div className="bg-card rounded-xl shadow-lg p-6 md:p-8 max-w-2xl mx-auto text-center">
+              <h3 className="text-xl md:text-2xl font-bold text-primary mb-3 md:mb-4">Thank You for Your Interest!</h3>
+              <p className="text-muted-foreground mb-4 md:mb-6">
+                Our investment team will review your details and contact you within 24 hours with personalized opportunities.
+              </p>
+              <button
+                onClick={() => setIsFormSubmitted(false)}
+                className="px-4 py-2 md:px-6 md:py-2 bg-accent text-accent-foreground font-medium rounded-lg hover:shadow-lg transition-all text-sm md:text-base"
+              >
+                Submit Another Interest
+              </button>
             </div>
-            
-            {/* Percentage Input Fields */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
-              <div>
-                <label htmlFor="developerMargin" className="block text-sm font-medium text-muted-foreground mb-2">
-                  Developer Margin (%)
-                </label>
-                <input
-                  type="number"
-                  id="developerMargin"
-                  value={developerMargin}
-                  onChange={handleDeveloperMarginChange}
-                  min="0"
-                  step="0.1"
-                  className="w-full px-4 py-2 border border-input rounded-lg focus:ring-2 focus:ring-accent focus:border-accent"
-                />
-              </div>
-              
-              <div>
-                <label htmlFor="agentCharges" className="block text-sm font-medium text-muted-foreground mb-2">
-                  Agent Charges (%)
-                </label>
-                <input
-                  type="number"
-                  id="agentCharges"
-                  value={agentCharges}
-                  onChange={handleAgentChargesChange}
-                  min="0"
-                  step="0.1"
-                  className="w-full px-4 py-2 border border-input rounded-lg focus:ring-2 focus:ring-accent focus:border-accent"
-                />
-              </div>
-              
-              <div>
-                <label htmlFor="otherExpenses" className="block text-sm font-medium text-muted-foreground mb-2">
-                  Other Expenses (%)
-                </label>
-                <input
-                  type="number"
-                  id="otherExpenses"
-                  value={otherExpenses}
-                  onChange={handleOtherExpensesChange}
-                  min="0"
-                  step="0.1"
-                  className="w-full px-4 py-2 border border-input rounded-lg focus:ring-2 focus:ring-accent focus:border-accent"
-                />
-              </div>
-              
-              <div>
-                <label htmlFor="companyProfits" className="block text-sm font-medium text-muted-foreground mb-2">
-                  Company Profits (%)
-                </label>
-                <input
-                  type="number"
-                  id="companyProfits"
-                  value={companyProfits}
-                  onChange={handleCompanyProfitsChange}
-                  min="0"
-                  step="0.1"
-                  className="w-full px-4 py-2 border border-input rounded-lg focus:ring-2 focus:ring-accent focus:border-accent"
-                />
-              </div>
-            </div>
-          </div>
-
-          <FinancialMetricsCard metrics={metrics} />
+          )}
         </div>
 
-        <div className="mb-12">
-          <h2 className="text-3xl font-bold text-primary mb-6">Investment Opportunities</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="mb-10 md:mb-12">
+          <h2 className="text-2xl md:text-3xl font-bold text-primary mb-4 md:mb-6">Investment Opportunities</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
             {opportunities.map((opp, index) => (
               <div
                 key={index}
-                className="bg-card rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300"
+                className="bg-card rounded-xl p-4 md:p-6 shadow-lg hover:shadow-xl transition-all duration-300"
               >
-                <div className="flex items-center justify-between mb-4">
-                  <span className={`px-3 py-1 rounded-full text-sm font-bold ${
+                <div className="flex items-center justify-between mb-3 md:mb-4">
+                  <span className={`px-2 py-1 md:px-3 md:py-1 rounded-full text-xs md:text-sm font-bold ${
                     opp.riskLevel === 'Low' 
                       ? 'bg-green-100 text-green-700' 
                       : 'bg-yellow-100 text-yellow-700'
                   }`}>
                     {opp.riskLevel} Risk
                   </span>
-                  <BarChart3 className="text-accent" size={24} />
+                  <BarChart3 className="text-accent" size={20} />
                 </div>
-                <h3 className="text-xl font-bold text-primary mb-2">{opp.title}</h3>
-                <p className="text-sm text-muted-foreground mb-4">{opp.location}</p>
-                <div className="space-y-2 mb-4">
-                  <div className="flex justify-between text-sm">
+                <h3 className="text-lg md:text-xl font-bold text-primary mb-2">{opp.title}</h3>
+                <p className="text-sm text-muted-foreground mb-3 md:mb-4">{opp.location}</p>
+                <div className="space-y-1 mb-3 md:mb-4">
+                  <div className="flex justify-between text-xs md:text-sm">
                     <span className="text-muted-foreground">Min. Investment:</span>
                     <span className="font-semibold">{opp.minInvestment}</span>
                   </div>
-                  <div className="flex justify-between text-sm">
+                  <div className="flex justify-between text-xs md:text-sm">
                     <span className="text-muted-foreground">Expected Return:</span>
                     <span className="font-semibold text-green-600">{opp.expectedReturn}</span>
                   </div>
-                  <div className="flex justify-between text-sm">
+                  <div className="flex justify-between text-xs md:text-sm">
                     <span className="text-muted-foreground">Duration:</span>
                     <span className="font-semibold">{opp.duration}</span>
                   </div>
                 </div>
-                <p className="text-sm text-muted-foreground mb-4">{opp.description}</p>
-                <button className="w-full bg-accent text-accent-foreground py-2 rounded-lg font-semibold hover:shadow-lg transition-all">
+                <p className="text-xs md:text-sm text-muted-foreground mb-3 md:mb-4">{opp.description}</p>
+                <button className="w-full bg-accent text-accent-foreground py-2 md:py-2.5 rounded-lg font-semibold hover:shadow-lg transition-all text-sm">
                   Invest Now
                 </button>
               </div>
@@ -263,21 +252,21 @@ const Investors = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-          <div className="bg-card rounded-xl p-6 text-center shadow-md">
-            <Shield className="mx-auto text-accent mb-3" size={48} />
-            <h3 className="text-xl font-bold text-primary mb-2">Secure Investments</h3>
-            <p className="text-muted-foreground">RERA registered projects with legal compliance</p>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 mb-10 md:mb-12">
+          <div className="bg-card rounded-xl p-4 md:p-6 text-center shadow-md">
+            <Shield className="mx-auto text-accent mb-2 md:mb-3" size={32} />
+            <h3 className="text-lg md:text-xl font-bold text-primary mb-1 md:mb-2">Secure Investments</h3>
+            <p className="text-xs md:text-sm text-muted-foreground">RERA registered projects with legal compliance</p>
           </div>
-          <div className="bg-card rounded-xl p-6 text-center shadow-md">
-            <Award className="mx-auto text-accent mb-3" size={48} />
-            <h3 className="text-xl font-bold text-primary mb-2">Proven Track Record</h3>
-            <p className="text-muted-foreground">15+ years of successful project deliveries</p>
+          <div className="bg-card rounded-xl p-4 md:p-6 text-center shadow-md">
+            <Award className="mx-auto text-accent mb-2 md:mb-3" size={32} />
+            <h3 className="text-lg md:text-xl font-bold text-primary mb-1 md:mb-2">Proven Track Record</h3>
+            <p className="text-xs md:text-sm text-muted-foreground">15+ years of successful project deliveries</p>
           </div>
-          <div className="bg-card rounded-xl p-6 text-center shadow-md">
-            <TrendingUp className="mx-auto text-accent mb-3" size={48} />
-            <h3 className="text-xl font-bold text-primary mb-2">Transparent Returns</h3>
-            <p className="text-muted-foreground">Regular updates and clear exit strategies</p>
+          <div className="bg-card rounded-xl p-4 md:p-6 text-center shadow-md">
+            <TrendingUp className="mx-auto text-accent mb-2 md:mb-3" size={32} />
+            <h3 className="text-lg md:text-xl font-bold text-primary mb-1 md:mb-2">Transparent Returns</h3>
+            <p className="text-xs md:text-sm text-muted-foreground">Regular updates and clear exit strategies</p>
           </div>
         </div>
       </section>

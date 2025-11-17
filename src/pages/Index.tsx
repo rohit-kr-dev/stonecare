@@ -10,7 +10,7 @@ const Index = () => {
   const portals = [
     { 
       icon: Building2, 
-      title: "Company Tour", 
+      title: "General Tours", 
       desc: "Discover our vision and values",
       link: "/tour",
       color: "from-blue-500 to-blue-600"

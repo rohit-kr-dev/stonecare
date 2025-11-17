@@ -41,7 +41,7 @@ const Tour = () => {
 
       <section className="py-16 px-4 md:px-8 max-w-7xl mx-auto">
         <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-primary mb-4">Company Overview</h2>
+          <h2 className="text-4xl font-bold text-primary mb-4">General Overview</h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
             Discover how StoneCore Capital is revolutionizing real estate investment and development
           </p>
