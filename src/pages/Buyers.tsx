@@ -116,36 +116,8 @@ const Buyers = () => {
       </div>
 
       <section className="py-8 md:py-12 px-4 md:px-8 max-w-7xl mx-auto">
-        <div className="bg-card rounded-lg shadow-md p-4 md:p-6 mb-8 md:mb-12">
-          <div className="flex flex-col md:flex-row gap-4">
-            <div className="flex-1 relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={20} />
-              <input
-                type="text"
-                placeholder="Search by location, property type..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 md:py-3 border-2 border-input rounded-lg focus:border-accent focus:ring-2 focus:ring-accent/20 outline-none text-base"
-              />
-            </div>
-            <button className="flex items-center gap-2 px-4 py-2 md:px-6 md:py-3 bg-accent text-accent-foreground rounded-lg font-semibold hover:shadow-lg transition-all text-sm md:text-base">
-              <Filter size={20} />
-              <span className="hidden md:inline">Filters</span>
-            </button>
-          </div>
-        </div>
-
-        <div className="mb-8 md:mb-12">
-          <h2 className="text-2xl md:text-3xl font-bold text-primary mb-4 md:mb-6">Available Properties</h2>
-          <div className="flex flex-wrap justify-center gap-6 md:gap-10">
-            {properties.map((property, index) => (
-              <PropertyCard key={index} {...property} />
-            ))}
-          </div>
-        </div>
-
-        {/* Enhanced Buyer Registration Form */}
-        <div className="bg-gradient-to-r from-accent/10 to-primary/10 rounded-xl p-6 md:p-8 mb-12">
+        {/* Buyer Registration Form at the top */}
+        <div className="bg-gradient-to-r from-accent/10 to-primary/10 rounded-xl p-6 md:p-8 mb-8 md:mb-12">
           <h3 className="text-2xl md:text-3xl font-bold text-primary mb-3 md:mb-4 text-center">Register as a Buyer</h3>
           <p className="text-muted-foreground mb-6 text-center max-w-2xl mx-auto">
             Register with us to receive personalized property recommendations and exclusive deals
@@ -246,6 +218,34 @@ const Buyers = () => {
               </button>
             </div>
           )}
+        </div>
+
+        <div className="bg-card rounded-lg shadow-md p-4 md:p-6 mb-8 md:mb-12">
+          <div className="flex flex-col md:flex-row gap-4">
+            <div className="flex-1 relative">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={20} />
+              <input
+                type="text"
+                placeholder="Search by location, property type..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="w-full pl-10 pr-4 py-2 md:py-3 border-2 border-input rounded-lg focus:border-accent focus:ring-2 focus:ring-accent/20 outline-none text-base"
+              />
+            </div>
+            <button className="flex items-center gap-2 px-4 py-2 md:px-6 md:py-3 bg-accent text-accent-foreground rounded-lg font-semibold hover:shadow-lg transition-all text-sm md:text-base">
+              <Filter size={20} />
+              <span className="hidden md:inline">Filters</span>
+            </button>
+          </div>
+        </div>
+
+        <div className="mb-8 md:mb-12">
+          <h2 className="text-2xl md:text-3xl font-bold text-primary mb-4 md:mb-6">Available Properties</h2>
+          <div className="flex flex-wrap justify-center gap-6 md:gap-10">
+            {properties.map((property, index) => (
+              <PropertyCard key={index} {...property} />
+            ))}
+          </div>
         </div>
       </section>
 
