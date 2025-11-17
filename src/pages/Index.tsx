@@ -2,7 +2,7 @@ import Hero from "@/components/Hero";
 import MainNavigation from "@/components/MainNavigation";
 import PropertyGrid from "@/components/PropertyGrid";
 import Footer from "@/components/Footer";
-import PopupForm from "@/components/PopupForm";
+// Removed PopupForm import
 import { Link } from "react-router-dom";
 import { Building2, TrendingUp, Award, Users, Briefcase } from "lucide-react";
 
@@ -86,7 +86,7 @@ const Index = () => {
 
       <PropertyGrid />
       <Footer />
-      <PopupForm />
+      {/* Removed PopupForm component */}
     </div>
   );
 };
