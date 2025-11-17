@@ -1,5 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
-import { Home, Building2, TrendingUp, Users, Award, Briefcase } from "lucide-react";
+import { Home, Building2, TrendingUp, Users, Award } from "lucide-react";
+// Removed Briefcase import
 
 const MainNavigation = () => {
   const location = useLocation();
@@ -10,7 +11,7 @@ const MainNavigation = () => {
     { path: "/buyers", label: "For Buyers", icon: Users },
     { path: "/investors", label: "For Investors", icon: TrendingUp },
     { path: "/agents", label: "For Agents", icon: Award },
-    { path: "/developers", label: "For Developers", icon: Briefcase },
+    // Removed Developers navigation item
   ];
 
   return (

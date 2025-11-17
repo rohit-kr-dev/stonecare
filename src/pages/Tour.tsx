@@ -17,7 +17,7 @@ const Tour = () => {
     {
       icon: Users,
       title: "Our Community",
-      description: "We serve a diverse community of investors seeking returns, buyers looking for dream homes, developers bringing projects to life, and agents building successful careers."
+      description: "We serve a diverse community of investors seeking returns, buyers looking for dream homes, and agents building successful careers."
     },
     {
       icon: TrendingUp,
@@ -74,9 +74,7 @@ const Tour = () => {
             <p className="text-lg text-muted-foreground">
               <strong className="text-primary">Sales Value:</strong> Driven by our dedicated Employees + Professional Agents
             </p>
-            <p className="text-lg text-muted-foreground">
-              <strong className="text-primary">Market Listings:</strong> Curated opportunities from trusted Developers
-            </p>
+            {/* Removed reference to Developers */}
           </div>
         </div>
       </section>
@@ -84,12 +82,12 @@ const Tour = () => {
       <section className="bg-muted/30 py-16 px-4">
         <div className="max-w-7xl mx-auto text-center">
           <h2 className="text-4xl font-bold text-primary mb-8">Explore Our Portals</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
               { title: "For Buyers", desc: "Find your dream property", link: "/buyers" },
               { title: "For Investors", desc: "Grow your wealth", link: "/investors" },
-              { title: "For Agents", desc: "Build your career", link: "/agents" },
-              { title: "For Developers", desc: "List your projects", link: "/developers" }
+              { title: "For Agents", desc: "Build your career", link: "/agents" }
+              // Removed Developers portal item
             ].map((portal) => (
               <a
                 key={portal.title}

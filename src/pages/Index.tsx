@@ -4,7 +4,8 @@ import PropertyGrid from "@/components/PropertyGrid";
 import Footer from "@/components/Footer";
 // Removed PopupForm import
 import { Link } from "react-router-dom";
-import { Building2, TrendingUp, Award, Users, Briefcase } from "lucide-react";
+import { Building2, TrendingUp, Award, Users } from "lucide-react";
+// Removed Briefcase import
 
 const Index = () => {
   const portals = [
@@ -36,13 +37,7 @@ const Index = () => {
       link: "/agents",
       color: "from-orange-500 to-orange-600"
     },
-    { 
-      icon: Briefcase, 
-      title: "For Developers", 
-      desc: "List your projects",
-      link: "/developers",
-      color: "from-red-500 to-red-600"
-    },
+    // Removed Developers portal item
   ];
 
   return (

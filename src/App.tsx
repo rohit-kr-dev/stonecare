@@ -8,7 +8,7 @@ import Tour from "./pages/Tour";
 import Buyers from "./pages/Buyers";
 import Investors from "./pages/Investors";
 import Agents from "./pages/Agents";
-import Developers from "./pages/Developers";
+// Removed Developers import
 import Employees from "./pages/Employees";
 import NotFound from "./pages/NotFound";
 
@@ -26,7 +26,7 @@ const App = () => (
           <Route path="/buyers" element={<Buyers />} />
           <Route path="/investors" element={<Investors />} />
           <Route path="/agents" element={<Agents />} />
-          <Route path="/developers" element={<Developers />} />
+          {/* Removed Developers route */}
           <Route path="/employees" element={<Employees />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
