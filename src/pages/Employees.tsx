@@ -1,8 +1,12 @@
 import MainNavigation from "@/components/MainNavigation";
 import Footer from "@/components/Footer";
+import ProfilePopupForm from "@/components/ProfilePopupForm";
 import { Users, Calendar, FileText, Award, Bell, MessageSquare } from "lucide-react";
+import { useState, useEffect } from "react";
 
 const Employees = () => {
+  const [isPopupVisible, setIsPopupVisible] = useState(false);
+  
   const resources = [
     {
       icon: FileText,
@@ -47,6 +51,29 @@ const Employees = () => {
       content: "Enhanced health insurance and wellness benefits now available. Check HR portal for details."
     }
   ];
+
+  // Show popup when component mounts
+  useEffect(() => {
+    // Check if user has already submitted
+    const userSubmitted = localStorage.getItem("employeeSubmitted");
+    
+    if (!userSubmitted) {
+      // Show popup after a short delay
+      const timer = setTimeout(() => {
+        setIsPopupVisible(true);
+      }, 1000);
+
+      return () => clearTimeout(timer);
+    }
+  }, []);
+
+  const handleShowPopup = () => {
+    setIsPopupVisible(true);
+  };
+
+  const handleClosePopup = () => {
+    setIsPopupVisible(false);
+  };
 
   return (
     <div className="min-h-screen bg-background">
@@ -139,26 +166,27 @@ const Employees = () => {
           </div>
         </div>
 
-        <div className="bg-gradient-to-r from-accent/10 to-primary/10 rounded-xl p-8">
-          <h3 className="text-2xl font-bold text-primary mb-4 text-center">Company Values</h3>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="text-center">
-              <div className="text-4xl font-bold text-accent mb-2">Integrity</div>
-              <p className="text-muted-foreground">We conduct business with honesty and transparency</p>
-            </div>
-            <div className="text-center">
-              <div className="text-4xl font-bold text-accent mb-2">Excellence</div>
-              <p className="text-muted-foreground">We strive for the highest quality in everything we do</p>
-            </div>
-            <div className="text-center">
-              <div className="text-4xl font-bold text-accent mb-2">Innovation</div>
-              <p className="text-muted-foreground">We embrace change and continuously improve</p>
-            </div>
-          </div>
+        <div className="bg-gradient-to-r from-accent/10 to-primary/10 rounded-xl p-8 text-center">
+          <h3 className="text-2xl font-bold text-primary mb-4">Join Our Team</h3>
+          <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">
+            Interested in joining our dynamic team? Register your interest and our HR team will contact you.
+          </p>
+          <button
+            onClick={handleShowPopup}
+            className="px-8 py-4 bg-gradient-to-r from-accent to-[#e67e22] text-accent-foreground font-bold rounded-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+          >
+            Register Interest
+          </button>
         </div>
       </section>
 
       <Footer />
+      
+      <ProfilePopupForm 
+        profileType="employee"
+        isVisible={isPopupVisible}
+        onClose={handleClosePopup}
+      />
     </div>
   );
 };
