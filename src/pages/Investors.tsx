@@ -1,12 +1,10 @@
 import MainNavigation from "@/components/MainNavigation";
 import Footer from "@/components/Footer";
-import ProfilePopupForm from "@/components/ProfilePopupForm";
 import { TrendingUp, Shield, Award, BarChart3 } from "lucide-react";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { toast } from "sonner";
 
 const Investors = () => {
-  const [isPopupVisible, setIsPopupVisible] = useState(false);
   const [isFormSubmitted, setIsFormSubmitted] = useState(false);
   const [investmentData, setInvestmentData] = useState({
     name: "",
@@ -45,21 +43,6 @@ const Investors = () => {
       description: "Integrated township with residential and commercial spaces"
     }
   ];
-
-  // Show popup when component mounts
-  useEffect(() => {
-    // Check if user has already submitted
-    const userSubmitted = localStorage.getItem("investorSubmitted");
-    
-    if (!userSubmitted) {
-      // Show popup after a short delay
-      const timer = setTimeout(() => {
-        setIsPopupVisible(true);
-      }, 1000);
-
-      return () => clearTimeout(timer);
-    }
-  }, []);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const { id, value } = e.target;
@@ -110,14 +93,6 @@ const Investors = () => {
       console.error("Error submitting form:", error);
       toast.error("Failed to submit form. Please try again.");
     }
-  };
-
-  const handleShowPopup = () => {
-    setIsPopupVisible(true);
-  };
-
-  const handleClosePopup = () => {
-    setIsPopupVisible(false);
   };
 
   return (
@@ -287,10 +262,7 @@ const Investors = () => {
                   </div>
                 </div>
                 <p className="text-xs md:text-sm text-muted-foreground mb-3 md:mb-4">{opp.description}</p>
-                <button 
-                  onClick={handleShowPopup}
-                  className="w-full bg-accent text-accent-foreground py-2 md:py-2.5 rounded-lg font-semibold hover:shadow-lg transition-all text-sm"
-                >
+                <button className="w-full bg-accent text-accent-foreground py-2 md:py-2.5 rounded-lg font-semibold hover:shadow-lg transition-all text-sm">
                   Express Interest
                 </button>
               </div>
@@ -318,12 +290,6 @@ const Investors = () => {
       </section>
 
       <Footer />
-      
-      <ProfilePopupForm 
-        profileType="investor"
-        isVisible={isPopupVisible}
-        onClose={handleClosePopup}
-      />
     </div>
   );
 };

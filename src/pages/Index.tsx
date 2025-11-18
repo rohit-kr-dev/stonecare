@@ -2,12 +2,14 @@ import Hero from "@/components/Hero";
 import MainNavigation from "@/components/MainNavigation";
 import PropertyGrid from "@/components/PropertyGrid";
 import Footer from "@/components/Footer";
-// Removed PopupForm import
+import ProfilePopupForm from "@/components/ProfilePopupForm";
 import { Link } from "react-router-dom";
 import { Building2, TrendingUp, Award, Users } from "lucide-react";
-// Removed Briefcase import
+import { useState, useEffect } from "react";
 
 const Index = () => {
+  const [isPopupVisible, setIsPopupVisible] = useState(false);
+  
   const portals = [
     { 
       icon: Building2, 
@@ -37,8 +39,28 @@ const Index = () => {
       link: "/agents",
       color: "from-orange-500 to-orange-600"
     },
-    // Removed Developers portal item
   ];
+
+  // Show popup when component mounts
+  useEffect(() => {
+    // Check if user has already submitted any profile form
+    const investorSubmitted = localStorage.getItem("investorSubmitted");
+    const agentSubmitted = localStorage.getItem("agentSubmitted");
+    const employeeSubmitted = localStorage.getItem("employeeSubmitted");
+    
+    if (!investorSubmitted && !agentSubmitted && !employeeSubmitted) {
+      // Show popup after a short delay
+      const timer = setTimeout(() => {
+        setIsPopupVisible(true);
+      }, 2000);
+
+      return () => clearTimeout(timer);
+    }
+  }, []);
+
+  const handleClosePopup = () => {
+    setIsPopupVisible(false);
+  };
 
   return (
     <div className="min-h-screen">
@@ -81,7 +103,12 @@ const Index = () => {
 
       <PropertyGrid />
       <Footer />
-      {/* Removed PopupForm component */}
+      
+      <ProfilePopupForm 
+        profileType="general"
+        isVisible={isPopupVisible}
+        onClose={handleClosePopup}
+      />
     </div>
   );
 };
