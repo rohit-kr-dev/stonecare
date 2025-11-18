@@ -1,41 +1,16 @@
 import MainNavigation from "@/components/MainNavigation";
 import Footer from "@/components/Footer";
-import ProfilePopupForm from "@/components/ProfilePopupForm";
 import AgentTierCard from "@/components/AgentTierCard";
 import { AGENT_COMMISSION_SLABS, calculateAgentCommission, formatCurrency } from "@/utils/financial";
 import { Award, TrendingUp, Users } from "lucide-react";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { AgentTier } from "@/types";
 
 const Agents = () => {
   const [dealValue, setDealValue] = useState(5000000); // 50 Lakhs default
   const [selectedTier, setSelectedTier] = useState<AgentTier>('gold');
-  const [isPopupVisible, setIsPopupVisible] = useState(false);
   
   const commission = calculateAgentCommission(dealValue, selectedTier);
-
-  // Show popup when component mounts
-  useEffect(() => {
-    // Check if user has already submitted
-    const userSubmitted = localStorage.getItem("agentSubmitted");
-    
-    if (!userSubmitted) {
-      // Show popup after a short delay
-      const timer = setTimeout(() => {
-        setIsPopupVisible(true);
-      }, 1000);
-
-      return () => clearTimeout(timer);
-    }
-  }, []);
-
-  const handleShowPopup = () => {
-    setIsPopupVisible(true);
-  };
-
-  const handleClosePopup = () => {
-    setIsPopupVisible(false);
-  };
 
   return (
     <div className="min-h-screen bg-background">
@@ -91,24 +66,15 @@ const Agents = () => {
         <div className="bg-card rounded-xl p-8 shadow-lg text-center">
           <h3 className="text-2xl font-bold text-primary mb-4">Ready to Join Our Network?</h3>
           <p className="text-muted-foreground mb-6">
-            Register as an agent and start earning competitive commissions today
+            Contact us directly to register as an agent and start earning competitive commissions today
           </p>
-          <button
-            onClick={handleShowPopup}
-            className="px-8 py-4 bg-gradient-to-r from-accent to-[#e67e22] text-accent-foreground font-bold rounded-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
-          >
-            Register as Agent
-          </button>
+          <p className="text-lg font-semibold text-primary">
+            Email: agents@stonecore.in | Phone: +91 98765 43210
+          </p>
         </div>
       </section>
 
       <Footer />
-      
-      <ProfilePopupForm 
-        profileType="agent"
-        isVisible={isPopupVisible}
-        onClose={handleClosePopup}
-      />
     </div>
   );
 };
