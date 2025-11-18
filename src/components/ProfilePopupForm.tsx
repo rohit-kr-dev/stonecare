@@ -55,6 +55,11 @@ const ProfilePopupForm = ({ profileType, isVisible, onClose }: ProfilePopupFormP
 
       setIsSubmitted(true);
       toast.success("Thank you for your interest! Our team will contact you shortly.");
+      
+      // Auto-close after 3 seconds
+      setTimeout(() => {
+        onClose();
+      }, 3000);
     } catch (error) {
       console.error("Error submitting form:", error);
       toast.error("Failed to submit form. Please try again.");
@@ -73,13 +78,12 @@ const ProfilePopupForm = ({ profileType, isVisible, onClose }: ProfilePopupFormP
   return (
     <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-[999] p-4 animate-in fade-in duration-300">
       <div className="bg-card rounded-2xl p-6 md:p-8 w-full max-w-md shadow-2xl relative animate-in zoom-in duration-500">
-        <button
-          onClick={onClose}
-          className="absolute top-4 right-4 text-muted-foreground hover:text-foreground transition-colors"
-          aria-label="Close"
-        >
-          <X size={24} />
-        </button>
+        {/* Remove the close button */}
+        {!isSubmitted && (
+          <div className="absolute top-4 right-4 text-muted-foreground">
+            <X size={24} className="text-muted-foreground/50" />
+          </div>
+        )}
 
         {!isSubmitted ? (
           <form onSubmit={handleSubmit}>
@@ -87,6 +91,7 @@ const ProfilePopupForm = ({ profileType, isVisible, onClose }: ProfilePopupFormP
               {profileType === 'investor' ? 'Investor Registration' : 
                profileType === 'agent' ? 'Agent Registration' : 
                profileType === 'employee' ? 'Employee Registration' : 
+               profileType === 'general' ? 'Get Started' :
                'Registration'}
             </h2>
             <p className="text-muted-foreground text-center mb-6">
@@ -141,12 +146,7 @@ const ProfilePopupForm = ({ profileType, isVisible, onClose }: ProfilePopupFormP
             <p className="text-lg text-muted-foreground mb-6">
               Have a great day!
             </p>
-            <button
-              onClick={onClose}
-              className="px-8 py-3 bg-accent text-accent-foreground font-bold rounded-lg hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
-            >
-              Close
-            </button>
+            {/* Auto-close after submission, no close button needed */}
           </div>
         )}
       </div>
