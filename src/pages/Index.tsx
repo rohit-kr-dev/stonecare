@@ -44,11 +44,13 @@ const Index = () => {
   // Show popup when component mounts
   useEffect(() => {
     // Check if user has already submitted any profile form
+    const generalSubmitted = localStorage.getItem("generalSubmitted");
     const investorSubmitted = localStorage.getItem("investorSubmitted");
     const agentSubmitted = localStorage.getItem("agentSubmitted");
     const employeeSubmitted = localStorage.getItem("employeeSubmitted");
+    const buyerSubmitted = localStorage.getItem("buyerSubmitted");
     
-    if (!investorSubmitted && !agentSubmitted && !employeeSubmitted) {
+    if (!generalSubmitted && !investorSubmitted && !agentSubmitted && !employeeSubmitted && !buyerSubmitted) {
       // Show popup after a short delay
       const timer = setTimeout(() => {
         setIsPopupVisible(true);

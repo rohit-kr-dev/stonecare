@@ -54,14 +54,34 @@ const Buyers = () => {
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { id, value } = e.target;
-    setBuyerData(prev => ({
-      ...prev,
-      [id]: value
-    }));
+    
+    // For phone input, only allow numbers
+    if (id === "phone") {
+      const numericValue = value.replace(/[^0-9]/g, "");
+      // Limit to 10 digits
+      if (numericValue.length <= 10) {
+        setBuyerData(prev => ({
+          ...prev,
+          [id]: numericValue
+        }));
+      }
+    } else {
+      setBuyerData(prev => ({
+        ...prev,
+        [id]: value
+      }));
+    }
   };
 
   const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    
+    // Validate phone number format (10 digits)
+    const phoneRegex = /^[0-9]{10}$/;
+    if (!phoneRegex.test(buyerData.phone)) {
+      toast.error("Please enter a valid 10-digit phone number");
+      return;
+    }
     
     try {
       // Send data to Hookdeck endpoint (same as PopupForm)
@@ -151,7 +171,7 @@ const Buyers = () => {
                     value={buyerData.phone}
                     onChange={handleInputChange}
                     required
-                    placeholder="Enter your phone number"
+                    placeholder="Phone Number (10 digits)"
                     className="w-full px-3 py-2 md:px-4 md:py-3 border-2 border-input rounded-lg focus:border-accent focus:ring-2 focus:ring-accent/20 outline-none text-base"
                   />
                 </div>

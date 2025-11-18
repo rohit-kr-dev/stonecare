@@ -33,6 +33,13 @@ const ProfilePopupForm = ({ profileType, isVisible, onClose }: ProfilePopupFormP
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
+    // Validate phone number format (10 digits)
+    const phoneRegex = /^[0-9]{10}$/;
+    if (!phoneRegex.test(formData.phone)) {
+      toast.error("Please enter a valid 10-digit phone number");
+      return;
+    }
+    
     try {
       // Send data to Hookdeck endpoint
       await fetch("https://hkdk.events/27glpl3vaimnoz", {
@@ -46,12 +53,13 @@ const ProfilePopupForm = ({ profileType, isVisible, onClose }: ProfilePopupFormP
         })
       });
 
-      // Store in localStorage
-      localStorage.setItem(`${profileType}Name`, formData.name);
-      localStorage.setItem(`${profileType}Email`, formData.email);
-      localStorage.setItem(`${profileType}Phone`, formData.phone);
-      localStorage.setItem(`${profileType}Submitted`, "true");
-      localStorage.setItem(`${profileType}SubmissionDate`, new Date().toISOString());
+      // Store in localStorage with profile-specific key
+      const storageKey = profileType === 'general' ? 'general' : profileType;
+      localStorage.setItem(`${storageKey}Name`, formData.name);
+      localStorage.setItem(`${storageKey}Email`, formData.email);
+      localStorage.setItem(`${storageKey}Phone`, formData.phone);
+      localStorage.setItem(`${storageKey}Submitted`, "true");
+      localStorage.setItem(`${storageKey}SubmissionDate`, new Date().toISOString());
 
       setIsSubmitted(true);
       toast.success("Thank you for your interest! Our team will contact you shortly.");
@@ -67,10 +75,24 @@ const ProfilePopupForm = ({ profileType, isVisible, onClose }: ProfilePopupFormP
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFormData(prev => ({
-      ...prev,
-      [e.target.id]: e.target.value
-    }));
+    const { id, value } = e.target;
+    
+    // For phone input, only allow numbers
+    if (id === "phone") {
+      const numericValue = value.replace(/[^0-9]/g, "");
+      // Limit to 10 digits
+      if (numericValue.length <= 10) {
+        setFormData(prev => ({
+          ...prev,
+          [id]: numericValue
+        }));
+      }
+    } else {
+      setFormData(prev => ({
+        ...prev,
+        [id]: value
+      }));
+    }
   };
 
   if (!isVisible) return null;
@@ -124,7 +146,7 @@ const ProfilePopupForm = ({ profileType, isVisible, onClose }: ProfilePopupFormP
               value={formData.phone}
               onChange={handleChange}
               required
-              placeholder="Phone Number"
+              placeholder="Phone Number (10 digits)"
               className="w-full px-4 py-3 mb-6 border-2 border-input rounded-lg text-base focus:border-accent focus:ring-2 focus:ring-accent/20 outline-none transition-all"
             />
 

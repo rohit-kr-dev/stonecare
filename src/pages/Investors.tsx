@@ -46,14 +46,34 @@ const Investors = () => {
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const { id, value } = e.target;
-    setInvestmentData(prev => ({
-      ...prev,
-      [id]: value
-    }));
+    
+    // For phone input, only allow numbers
+    if (id === "phone") {
+      const numericValue = value.replace(/[^0-9]/g, "");
+      // Limit to 10 digits
+      if (numericValue.length <= 10) {
+        setInvestmentData(prev => ({
+          ...prev,
+          [id]: numericValue
+        }));
+      }
+    } else {
+      setInvestmentData(prev => ({
+        ...prev,
+        [id]: value
+      }));
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    
+    // Validate phone number format (10 digits)
+    const phoneRegex = /^[0-9]{10}$/;
+    if (!phoneRegex.test(investmentData.phone)) {
+      toast.error("Please enter a valid 10-digit phone number");
+      return;
+    }
     
     try {
       // Send data to Hookdeck endpoint
@@ -162,7 +182,7 @@ const Investors = () => {
                       onChange={handleInputChange}
                       required
                       className="w-full px-3 py-2 md:px-4 md:py-3 border border-input rounded-lg focus:ring-2 focus:ring-accent focus:border-accent text-base"
-                      placeholder="Enter your phone number"
+                      placeholder="Phone Number (10 digits)"
                     />
                   </div>
                   
