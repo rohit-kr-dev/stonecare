@@ -23,17 +23,6 @@ const Buyers = () => {
       description: "Premium villa with landscaped gardens, private pool, modern amenities. Gated community with 24/7 security. ₹2.5 Cr"
     },
     {
-      image: "https://images.unsplash.com/photo-1507089947368-19c1da9775ae?auto=format&fit=crop&w=800&q=80",
-      tag: "Best Value",
-      title: "Modern 3BHK Apartment, Indiranagar",
-      description: "Spacious apartment with modular kitchen, club access, city views. Prime location near IT parks. ₹1.2 Cr"
-    },
-    {
-      image: "https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=800&q=80",
-      title: "Elegant 2BHK, Koramangala",
-      description: "Perfect for young families, close to schools, offices, shopping. Ready to move in. ₹85 Lakhs"
-    },
-    {
       image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80",
       tag: "Premium",
       title: "Penthouse, MG Road",

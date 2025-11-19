@@ -86,22 +86,22 @@ const Index = () => {
           </p>
         </div>
 
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
           {portals.map((portal) => {
             const Icon = portal.icon;
             return (
               <Link
                 key={portal.title}
                 to={portal.link}
-                className="group bg-card rounded-xl p-8 shadow-lg hover:shadow-2xl hover:-translate-y-3 transition-all duration-300"
+                className="group bg-card rounded-xl p-6 sm:p-7 md:p-8 shadow-lg hover:shadow-2xl hover:-translate-y-3 transition-all duration-300"
               >
-                <div className={`bg-gradient-to-br ${portal.color} w-20 h-20 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform`}>
-                  <Icon className="text-white" size={40} />
+                <div className={`bg-gradient-to-br ${portal.color} w-16 h-16 sm:w-20 sm:h-20 rounded-2xl flex items-center justify-center mb-5 sm:mb-6 group-hover:scale-110 transition-transform`}>
+                  <Icon className="text-white" size={32} />
                 </div>
-                <h3 className="text-2xl font-bold text-primary mb-3 group-hover:text-accent transition-colors">
+                <h3 className="text-xl sm:text-2xl font-bold text-primary mb-3 group-hover:text-accent transition-colors">
                   {portal.title}
                 </h3>
-                <p className="text-muted-foreground">
+                <p className="text-muted-foreground text-sm sm:text-base">
                   {portal.desc}
                 </p>
               </Link>

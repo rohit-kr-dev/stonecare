@@ -7,18 +7,8 @@ const PropertyGrid = () => {
       tag: "New",
       title: "Luxury 3BHK, Whitefield",
       description: "Premium 4BHK villa with landscaped gardens and private pool. Gated community, world-class amenities."
-    },
-    {
-      image: "https://images.unsplash.com/photo-1507089947368-19c1da9775ae?auto=format&fit=crop&w=800&q=80",
-      tag: "Hot Deal",
-      title: "Modern 3BHK Apartment, Indiranagar",
-      description: "Spacious and sunlit, this apartment comes with modular kitchen, clubhouse access, and great city views."
-    },
-    {
-      image: "https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=800&q=80",
-      title: "Elegant 2BHK, Koramangala",
-      description: "Ideal for young families or professionals. Proximity to offices, schools, and shopping districts."
     }
+    // Removed Indiranagar and Koramangala properties as requested
   ];
 
   return (

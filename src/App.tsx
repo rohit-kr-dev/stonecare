@@ -10,6 +10,8 @@ import Investors from "./pages/Investors";
 import Agents from "./pages/Agents";
 // Removed Developers import
 import Employees from "./pages/Employees";
+import OakstoneCeleste from "./pages/OakstoneCeleste";
+import Luxury3BHKWhitefield from "./pages/Luxury3BHKWhitefield";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -26,6 +28,8 @@ const App = () => (
           <Route path="/buyers" element={<Buyers />} />
           <Route path="/investors" element={<Investors />} />
           <Route path="/agents" element={<Agents />} />
+          <Route path="/oakstone-celeste" element={<OakstoneCeleste />} />
+          <Route path="/luxury-3bhk-whitefield" element={<Luxury3BHKWhitefield />} />
           {/* Removed Developers route */}
           <Route path="/employees" element={<Employees />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
