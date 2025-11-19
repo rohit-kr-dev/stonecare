@@ -19,21 +19,29 @@ const Luxury3BHKWhitefield = () => {
   useEffect(() => {
     const hasSubmitted = localStorage.getItem("propertyInterestSubmitted");
     if (!hasSubmitted) {
-      setIsPopupVisible(true);
+      // Small delay to ensure page is loaded before showing popup
+      const timer = setTimeout(() => {
+        setIsPopupVisible(true);
+      }, 1000);
+      return () => clearTimeout(timer);
     }
   }, []);
 
   // Reset form when popup is shown
   useEffect(() => {
     if (isPopupVisible) {
-      setFormData({
-        name: "",
-        email: "",
-        phone: "",
-        interest: "Luxury 3BHK Whitefield",
-        deliveryMethod: "email"
-      });
-      setIsSubmitted(false);
+      // Only reset if not already submitted
+      const hasSubmitted = localStorage.getItem("propertyInterestSubmitted");
+      if (!hasSubmitted) {
+        setFormData({
+          name: "",
+          email: "",
+          phone: "",
+          interest: "Luxury 3BHK Whitefield",
+          deliveryMethod: "email"
+        });
+        setIsSubmitted(false);
+      }
     }
   }, [isPopupVisible]);
 
@@ -172,7 +180,7 @@ const Luxury3BHKWhitefield = () => {
                         name="deliveryMethod"
                         value="email"
                         checked={formData.deliveryMethod === "email"}
-                        onChange={() => setFormData(prev => ({ ...prev, deliveryMethod: "email" }))}
+                        onChange={(e) => setFormData(prev => ({ ...prev, deliveryMethod: e.target.value }))}
                         className="mr-2"
                       />
                       Email
@@ -183,7 +191,7 @@ const Luxury3BHKWhitefield = () => {
                         name="deliveryMethod"
                         value="whatsapp"
                         checked={formData.deliveryMethod === "whatsapp"}
-                        onChange={() => setFormData(prev => ({ ...prev, deliveryMethod: "whatsapp" }))}
+                        onChange={(e) => setFormData(prev => ({ ...prev, deliveryMethod: e.target.value }))}
                         className="mr-2"
                       />
                       WhatsApp
@@ -217,7 +225,7 @@ const Luxury3BHKWhitefield = () => {
                   We've received your request for the Luxury 3BHK property brochure.
                 </p>
                 <p className="text-lg text-muted-foreground mb-6">
-                  Our team will send it to you via {formData.deliveryMethod === 'email' ? 'email' : 'WhatsApp'} shortly!
+                  Our team will send it to you via {formData.deliveryMethod === 'email' ? 'email' : 'WhatsApp'} ({formData.deliveryMethod === 'email' ? formData.email : formData.phone}) shortly!
                 </p>
               </div>
 
