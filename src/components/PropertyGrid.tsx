@@ -8,7 +8,7 @@ const PropertyGrid = () => {
       title: "Luxury 3BHK, Whitefield",
       description: "Premium 4BHK villa with landscaped gardens and private pool. Gated community, world-class amenities."
     }
-    // Removed Indiranagar and Koramangala properties as requested
+    // Removed Indiranagar and Koramangala properties
   ];
 
   return (

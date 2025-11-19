@@ -21,23 +21,6 @@ const Buyers = () => {
       tag: "New Listing",
       title: "Luxury 4BHK Villa, Whitefield",
       description: "Premium villa with landscaped gardens, private pool, modern amenities. Gated community with 24/7 security. ₹2.5 Cr"
-    },
-    {
-      image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80",
-      tag: "Premium",
-      title: "Penthouse, MG Road",
-      description: "Ultra-luxury penthouse with panoramic views, private terrace, smart home features. ₹4.5 Cr"
-    },
-    {
-      image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80",
-      title: "3BHK Row House, Sarjapur",
-      description: "Independent row house with garden, parking. Peaceful neighborhood, great connectivity. ₹1.8 Cr"
-    },
-    {
-      image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80",
-      tag: "Hot Deal",
-      title: "2BHK Apartment, Electronic City",
-      description: "Affordable housing near IT corridor. Modern amenities, excellent ROI potential. ₹65 Lakhs"
     }
   ];
 

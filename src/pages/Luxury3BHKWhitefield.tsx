@@ -1,51 +1,21 @@
 import MainNavigation from "@/components/MainNavigation";
 import Footer from "@/components/Footer";
-import { Phone, MapPin, CheckCircle, Car, TreePine, Building2, Download, X } from "lucide-react";
-import { useState, useEffect } from "react";
+import { Phone, MapPin, CheckCircle, Car, TreePine, Building2, Download, X, Mail, MessageCircle } from "lucide-react";
+import { useState } from "react";
 import { toast } from "sonner";
 
 const Luxury3BHKWhitefield = () => {
-  const [isPopupVisible, setIsPopupVisible] = useState(false);
+  const [isDownloadPopupVisible, setIsDownloadPopupVisible] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     phone: "",
-    interest: "Luxury 3BHK Whitefield",
-    deliveryMethod: "email" // New field for delivery method
+    interest: "Luxury 3BHK Whitefield"
   });
+  const [deliveryMethod, setDeliveryMethod] = useState<"download" | "email" | "whatsapp" | null>(null);
 
-  // Check if user has already submitted the form
-  useEffect(() => {
-    const hasSubmitted = localStorage.getItem("propertyInterestSubmitted");
-    if (!hasSubmitted) {
-      // Small delay to ensure page is loaded before showing popup
-      const timer = setTimeout(() => {
-        setIsPopupVisible(true);
-      }, 1000);
-      return () => clearTimeout(timer);
-    }
-  }, []);
-
-  // Reset form when popup is shown
-  useEffect(() => {
-    if (isPopupVisible) {
-      // Only reset if not already submitted
-      const hasSubmitted = localStorage.getItem("propertyInterestSubmitted");
-      if (!hasSubmitted) {
-        setFormData({
-          name: "",
-          email: "",
-          phone: "",
-          interest: "Luxury 3BHK Whitefield",
-          deliveryMethod: "email"
-        });
-        setIsSubmitted(false);
-      }
-    }
-  }, [isPopupVisible]);
-
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleDownloadSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
     // Validate phone number format (10 digits)
@@ -64,23 +34,37 @@ const Luxury3BHKWhitefield = () => {
         },
         body: JSON.stringify({
           ...formData,
-          submissionDate: new Date().toISOString()
+          submissionDate: new Date().toISOString(),
+          brochureRequest: true,
+          deliveryMethod: deliveryMethod
         })
       });
 
-      // Store in localStorage to prevent future displays
-      localStorage.setItem("propertyInterestSubmitted", "true");
-      localStorage.setItem("propertyInterestName", formData.name);
-      localStorage.setItem("propertyInterestEmail", formData.email);
-      localStorage.setItem("propertyInterestPhone", formData.phone);
-      localStorage.setItem("propertyInterestSubmissionDate", new Date().toISOString());
-
       setIsSubmitted(true);
-      toast.success("Thank you for your interest! Our team will contact you shortly.");
       
-      // Auto-close after 3 seconds
+      // Auto-close after 3 seconds and handle delivery method
       setTimeout(() => {
-        setIsPopupVisible(false);
+        setIsDownloadPopupVisible(false);
+        
+        // Handle delivery based on user selection
+        if (deliveryMethod === "download") {
+          // Trigger download
+          window.open("/Broucher.pdf", "_blank");
+        } else if (deliveryMethod === "email") {
+          toast.success("Brochure will be sent to your email shortly!");
+        } else if (deliveryMethod === "whatsapp") {
+          toast.success("Brochure link has been sent to your WhatsApp!");
+        }
+        
+        // Reset form
+        setFormData({
+          name: "",
+          email: "",
+          phone: "",
+          interest: "Luxury 3BHK Whitefield"
+        });
+        setIsSubmitted(false);
+        setDeliveryMethod(null);
       }, 3000);
     } catch (error) {
       console.error("Error submitting form:", error);
@@ -109,126 +93,211 @@ const Luxury3BHKWhitefield = () => {
     }
   };
 
-  const closePopup = () => {
-    setIsPopupVisible(false);
+  const closeDownloadPopup = () => {
+    setIsDownloadPopupVisible(false);
+    // Reset form
+    setFormData({
+      name: "",
+      email: "",
+      phone: "",
+      interest: "Luxury 3BHK Whitefield"
+    });
+    setIsSubmitted(false);
+    setDeliveryMethod(null);
+  };
+
+  const handleDownloadClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    // Show popup to collect data
+    setIsDownloadPopupVisible(true);
+    // Reset form
+    setFormData({
+      name: "",
+      email: "",
+      phone: "",
+      interest: "Luxury 3BHK Whitefield"
+    });
+    setIsSubmitted(false);
+    setDeliveryMethod(null);
+  };
+
+  const selectDeliveryMethod = (method: "download" | "email" | "whatsapp") => {
+    setDeliveryMethod(method);
   };
 
   return (
     <div className="min-h-screen bg-background">
       <MainNavigation />
       
-      {/* Data Collection Popup */}
-      {isPopupVisible && (
+      {/* Download Brochure Popup */}
+      {isDownloadPopupVisible && (
         <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-[999] p-4 animate-in fade-in duration-300">
           <div className="bg-card rounded-2xl p-6 md:p-8 w-full max-w-md shadow-2xl relative animate-in zoom-in duration-500">
-            {!isSubmitted && (
-              <button 
-                onClick={closePopup}
-                className="absolute top-4 right-4 text-muted-foreground hover:text-foreground transition-colors"
-              >
-                <X size={24} />
-              </button>
-            )}
+            <button 
+              onClick={closeDownloadPopup}
+              className="absolute top-4 right-4 text-muted-foreground hover:text-foreground transition-colors"
+            >
+              <X size={24} />
+            </button>
 
             {!isSubmitted ? (
-              <form onSubmit={handleSubmit}>
-                <h2 className="text-2xl md:text-3xl font-bold text-primary text-center mb-2">
-                  Property Interest Form
-                </h2>
-                <p className="text-muted-foreground text-center mb-6">
-                  Please provide your details so we can send you the property brochure
-                </p>
-
-                <input
-                  type="text"
-                  id="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  required
-                  placeholder="Full Name"
-                  className="w-full px-4 py-3 mb-4 border-2 border-input rounded-lg text-base focus:border-accent focus:ring-2 focus:ring-accent/20 outline-none transition-all"
-                />
-
-                <input
-                  type="email"
-                  id="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  required
-                  placeholder="Email Address"
-                  className="w-full px-4 py-3 mb-4 border-2 border-input rounded-lg text-base focus:border-accent focus:ring-2 focus:ring-accent/20 outline-none transition-all"
-                />
-
-                <input
-                  type="tel"
-                  id="phone"
-                  value={formData.phone}
-                  onChange={handleChange}
-                  required
-                  placeholder="Phone Number (10 digits)"
-                  className="w-full px-4 py-3 mb-4 border-2 border-input rounded-lg text-base focus:border-accent focus:ring-2 focus:ring-accent/20 outline-none transition-all"
-                />
-
-                <div className="mb-6">
-                  <label className="block text-sm font-medium text-muted-foreground mb-2">
+              deliveryMethod === null ? (
+                // Delivery method selection
+                <div>
+                  <h2 className="text-2xl md:text-3xl font-bold text-primary text-center mb-6">
                     How would you like to receive the brochure?
-                  </label>
-                  <div className="flex gap-4">
-                    <label className="flex items-center">
-                      <input
-                        type="radio"
-                        name="deliveryMethod"
-                        value="email"
-                        checked={formData.deliveryMethod === "email"}
-                        onChange={(e) => setFormData(prev => ({ ...prev, deliveryMethod: e.target.value }))}
-                        className="mr-2"
-                      />
-                      Email
-                    </label>
-                    <label className="flex items-center">
-                      <input
-                        type="radio"
-                        name="deliveryMethod"
-                        value="whatsapp"
-                        checked={formData.deliveryMethod === "whatsapp"}
-                        onChange={(e) => setFormData(prev => ({ ...prev, deliveryMethod: e.target.value }))}
-                        className="mr-2"
-                      />
-                      WhatsApp
-                    </label>
+                  </h2>
+                  
+                  <div className="space-y-4">
+                    <button
+                      onClick={() => selectDeliveryMethod("download")}
+                      className="w-full flex items-center gap-4 p-4 border-2 border-input rounded-lg text-left hover:border-accent transition-colors"
+                    >
+                      <Download className="text-accent" size={24} />
+                      <div>
+                        <h3 className="font-bold text-lg">Download Now</h3>
+                        <p className="text-muted-foreground">Get the PDF file immediately</p>
+                      </div>
+                    </button>
+                    
+                    <button
+                      onClick={() => selectDeliveryMethod("email")}
+                      className="w-full flex items-center gap-4 p-4 border-2 border-input rounded-lg text-left hover:border-accent transition-colors"
+                    >
+                      <Mail className="text-accent" size={24} />
+                      <div>
+                        <h3 className="font-bold text-lg">Send via Email</h3>
+                        <p className="text-muted-foreground">Receive the brochure in your inbox</p>
+                      </div>
+                    </button>
+                    
+                    <button
+                      onClick={() => selectDeliveryMethod("whatsapp")}
+                      className="w-full flex items-center gap-4 p-4 border-2 border-input rounded-lg text-left hover:border-accent transition-colors"
+                    >
+                      <MessageCircle className="text-accent" size={24} />
+                      <div>
+                        <h3 className="font-bold text-lg">Send via WhatsApp</h3>
+                        <p className="text-muted-foreground">Get the brochure link on WhatsApp</p>
+                      </div>
+                    </button>
                   </div>
-                </div>
+                  
+                  <div className="mt-6">
+                    <h3 className="font-bold text-center mb-4">Please provide your details</h3>
+                    <input
+                      type="text"
+                      id="name"
+                      value={formData.name}
+                      onChange={handleChange}
+                      required
+                      placeholder="Full Name"
+                      className="w-full px-4 py-3 mb-4 border-2 border-input rounded-lg text-base focus:border-accent focus:ring-2 focus:ring-accent/20 outline-none transition-all"
+                    />
 
-                <div className="flex gap-3">
+                    <input
+                      type="email"
+                      id="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      required
+                      placeholder="Email Address"
+                      className="w-full px-4 py-3 mb-4 border-2 border-input rounded-lg text-base focus:border-accent focus:ring-2 focus:ring-accent/20 outline-none transition-all"
+                    />
+
+                    <input
+                      type="tel"
+                      id="phone"
+                      value={formData.phone}
+                      onChange={handleChange}
+                      required
+                      placeholder="Phone Number (10 digits)"
+                      className="w-full px-4 py-3 mb-6 border-2 border-input rounded-lg text-base focus:border-accent focus:ring-2 focus:ring-accent/20 outline-none transition-all"
+                    />
+                  </div>
+                  
                   <button
-                    type="button"
-                    onClick={closePopup}
-                    className="flex-1 py-3 border-2 border-input text-muted-foreground font-medium rounded-lg hover:bg-muted transition-colors"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      if (formData.name && formData.email && formData.phone) {
+                        // Submit with download as default if no method selected
+                        if (!deliveryMethod) {
+                          selectDeliveryMethod("download");
+                        }
+                      }
+                    }}
+                    className="w-full py-4 bg-gradient-to-r from-accent to-[#e67e22] text-accent-foreground font-bold text-lg rounded-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300 disabled:opacity-50"
+                    disabled={!formData.name || !formData.email || !formData.phone}
                   >
-                    Cancel
+                    Continue
                   </button>
+                </div>
+              ) : (
+                // Form submission for selected delivery method
+                <form onSubmit={handleDownloadSubmit}>
+                  <h2 className="text-2xl md:text-3xl font-bold text-primary text-center mb-2">
+                    {deliveryMethod === "download" && "Download Brochure"}
+                    {deliveryMethod === "email" && "Send via Email"}
+                    {deliveryMethod === "whatsapp" && "Send via WhatsApp"}
+                  </h2>
+                  <p className="text-muted-foreground text-center mb-6">
+                    Please confirm your details
+                  </p>
+
+                  <input
+                    type="text"
+                    id="name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    required
+                    placeholder="Full Name"
+                    className="w-full px-4 py-3 mb-4 border-2 border-input rounded-lg text-base focus:border-accent focus:ring-2 focus:ring-accent/20 outline-none transition-all"
+                  />
+
+                  <input
+                    type="email"
+                    id="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    required
+                    placeholder="Email Address"
+                    className="w-full px-4 py-3 mb-4 border-2 border-input rounded-lg text-base focus:border-accent focus:ring-2 focus:ring-accent/20 outline-none transition-all"
+                  />
+
+                  <input
+                    type="tel"
+                    id="phone"
+                    value={formData.phone}
+                    onChange={handleChange}
+                    required
+                    placeholder="Phone Number (10 digits)"
+                    className="w-full px-4 py-3 mb-6 border-2 border-input rounded-lg text-base focus:border-accent focus:ring-2 focus:ring-accent/20 outline-none transition-all"
+                  />
+
                   <button
                     type="submit"
-                    className="flex-1 py-3 bg-gradient-to-r from-accent to-[#e67e22] text-accent-foreground font-bold rounded-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+                    className="w-full py-4 bg-gradient-to-r from-accent to-[#e67e22] text-accent-foreground font-bold text-lg rounded-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
                   >
-                    Send Brochure
+                    {deliveryMethod === "download" && "Download Now"}
+                    {deliveryMethod === "email" && "Send via Email"}
+                    {deliveryMethod === "whatsapp" && "Send via WhatsApp"}
                   </button>
-                </div>
-
-              </form>
+                </form>
+              )
             ) : (
               <div className="text-center py-8">
                 <h2 className="text-2xl md:text-3xl font-bold text-primary mb-4">
                   Thank You, {formData.name}!
                 </h2>
                 <p className="text-lg text-muted-foreground mb-2">
-                  We've received your request for the Luxury 3BHK property brochure.
+                  {deliveryMethod === "download" && "Your download will start shortly..."}
+                  {deliveryMethod === "email" && "Brochure will be sent to your email!"}
+                  {deliveryMethod === "whatsapp" && "Brochure link has been sent to WhatsApp!"}
                 </p>
                 <p className="text-lg text-muted-foreground mb-6">
-                  Our team will send it to you via {formData.deliveryMethod === 'email' ? 'email' : 'WhatsApp'} ({formData.deliveryMethod === 'email' ? formData.email : formData.phone}) shortly!
+                  Have a great day!
                 </p>
               </div>
-
             )}
           </div>
         </div>
@@ -294,7 +363,16 @@ const Luxury3BHKWhitefield = () => {
         </div>
 
         {/* Download Brochure Button */}
-        
+        <div className="text-center mb-12">
+          <button 
+            onClick={handleDownloadClick}
+            className="inline-flex items-center gap-2 px-6 py-3 bg-accent text-accent-foreground font-bold rounded-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+          >
+            <Download size={20} />
+            Download Brochure
+          </button>
+        </div>
+
         {/* Floor Plans */}
         <div className="bg-card rounded-xl p-8 shadow-lg mb-12">
           <h3 className="text-2xl font-bold text-primary mb-6 text-center">Unit Specifications</h3>

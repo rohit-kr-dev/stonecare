@@ -48,22 +48,16 @@ const Index = () => {
     // Also check if user has submitted the general form
     const generalSubmitted = localStorage.getItem("generalSubmitted");
     
-    console.log("Popup debug info:", { popupShown, generalSubmitted });
-    
     // Show popup only if it hasn't been shown in this session and form not submitted
     if (!popupShown && !generalSubmitted) {
-      console.log("Setting popup to visible after delay");
       // Show popup after a short delay
       const timer = setTimeout(() => {
         setIsPopupVisible(true);
-        console.log("Popup is now visible");
         // Mark that popup has been shown in this session
         sessionStorage.setItem("popupShown", "true");
       }, 2000);
 
       return () => clearTimeout(timer);
-    } else {
-      console.log("Popup will not be shown because:", popupShown ? "already shown in session" : "form already submitted");
     }
   }, []);
 
